@@ -496,23 +496,27 @@ function formatMonthDate(value: string) {
   return `${month} ${match[2]}`;
 }
 
+const DEGREE_PATTERNS = /\b(bachelor|master|associate|doctor|ph\.?d|m\.?b\.?a|m\.?s\.?|m\.?a\.?|b\.?s\.?|b\.?a\.?|j\.?d\.?|ll\.?[bm]|mba|mfa|med|edd)\b/i;
+
+function isDegreeeLine(text: string) {
+  return text.includes(" | ") || DEGREE_PATTERNS.test(text);
+}
+
 function parseEducation(lines: string[]) {
   const entries: ResumeTemplateInput["education"] = [];
   let current: ResumeTemplateInput["education"][number] | undefined;
-  
+
   for (const line of lines) {
     const text = stripBullet(line);
     if (!text || /^-- \d+ of \d+ --$/.test(text)) continue;
-    
-    if (text.includes(" | ") || text.includes("Bachelor") || text.includes("Master")) {
+
+    if (isDegreeeLine(text)) {
       let degree = text;
       if (text.includes(" | ")) {
-         const parts = text.split(" | ");
-         if (parts[1].includes("Master") || parts[1].includes("Bachelor")) {
-            degree = `${parts[1]}, ${parts[0]}`;
-         } else {
-            degree = `${parts[0]}, ${parts[1]}`;
-         }
+        const parts = text.split(" | ");
+        degree = DEGREE_PATTERNS.test(parts[1])
+          ? `${parts[1]}, ${parts[0]}`
+          : `${parts[0]}, ${parts[1]}`;
       }
       current = { degree, school: "" };
       entries.push(current);

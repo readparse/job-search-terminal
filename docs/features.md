@@ -235,6 +235,13 @@ that can be renamed; new lanes can be added at any time.
 
 Each lane shows extraction status, word count, and a link to view.
 
+Uploading a PDF triggers server-side text extraction and structural parsing. The
+parser recognizes common resume section headings and detects degree lines by
+keyword: Bachelor, Master, Associate, Doctor, PhD, MBA, MFA, MEd, EdD, and
+abbreviated forms (B.S., M.S., M.A., B.A., J.D., LL.B., LL.M.). Uploads are
+rejected with a specific error if required sections (summary, experience,
+skills, education) cannot be located in the extracted text.
+
 **Generated documents** — tailored resumes produced for specific jobs:
 - Table showing job, lane used, keyword coverage %, generation date, and status.
 - Column filters and saved filter presets on the generated documents table.
